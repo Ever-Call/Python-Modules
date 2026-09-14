@@ -6,5 +6,3 @@ def ft_count_harvest_recursive(i=1, days=None):
     print(f"Day {i}")
     i += 1
     ft_count_harvest_recursive(i, days)
-
-ft_count_harvest_recursive()
