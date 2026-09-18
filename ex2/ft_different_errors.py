@@ -1,22 +1,21 @@
 #!/usr/bin/env python3
 
-def garden_operations(operation_number):
+def garden_operations(operation_number: int) -> None:
     if operation_number == 0:
-        return 0/0
+        print(0/0)
     elif operation_number == 1:
         open("test.txt")
     elif operation_number == 2:
         int("abc")
     elif operation_number == 3:
-        return ("abc" + 10)
+        print("abc" + 10)
     else:
-        return operation_number
+        return
 
 
-def test_error_types():
+def test_error_types() -> None:
     print("=== Garden Error Types Demo ===")
-    # NÃO PODE USAR FOR NESTE EXERCICIO
-    for i in range(5):
+    for i in [0, 1, 2, 3, 4]:
         print(f"Testing operation {i}...")
         try:
             garden_operations(i)
