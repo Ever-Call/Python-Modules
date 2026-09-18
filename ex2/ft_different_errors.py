@@ -15,6 +15,7 @@ def garden_operations(operation_number):
 
 def test_error_types():
     print("=== Garden Error Types Demo ===")
+    # NÃO PODE USAR FOR NESTE EXERCICIO
     for i in range(5):
         print(f"Testing operation {i}...")
         try:
