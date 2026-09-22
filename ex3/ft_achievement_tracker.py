@@ -38,10 +38,3 @@ if __name__ == "__main__":
     print(f"Bob is missing: {set(base).difference(bob)}")
     print(f"Charlie is missing: {set(base).difference(charlie)}")
     print(f"Dylan is missing: {set(base).difference(dylan)}")
-
-# O Python usa chaves {} tanto para Dicionários quanto para Sets. Se você
-# escrever {} no seu código, o Python vai achar que é um Dicionário vazio,
-# pois os dicionários chegaram primeiro na linguagem! Para não haver confusão,
-# a única forma de criar e exibir um set vazio em Python é usando a palavra
-# set(). Mas assim que ele tem pelo menos um item, o Python passa a exibi-lo
-# como {'Item'}.
