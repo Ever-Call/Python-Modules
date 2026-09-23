@@ -28,8 +28,9 @@ def parse_inventory() -> None:
     print("Item list:", list(keys))
     print(f"Total quantity of the {len(keys)} items: {total_items}")
     for key in keys:
-        print(f"Item {key} represents "
-              f"{round(100 * (inventory[key] / total_items), 1)}%")
+        pct = round(100 * (inventory[key] / total_items)
+                    if total_items > 0 else 0.0, 1)
+        print(f"Item {key} represents {pct}%")
         if not abundant_item:
             abundant_item = key
             least_abundant_item = key

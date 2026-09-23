@@ -2,10 +2,10 @@
 
 import random
 
-base = ("Crafting Genius", "Strategist", "World Savior", "Speed Runner",
+base = ["Crafting Genius", "Strategist", "World Savior", "Speed Runner",
         "Survivor", "Master Explorer", "Treasure Hunter", "Unstoppable",
         "First Steps", "Collector Supreme", "Untouchable", "Sharp Mind",
-        "Boss Slayer")
+        "Boss Slayer"]
 
 
 def gen_player_achievements() -> set[str]:

@@ -21,12 +21,13 @@ def consume_event(events: list[tuple[str, str]]
 
 if __name__ == "__main__":
     print("=== Game Data Stream Processor ===")
+    stream = gen_event()
     for i in range(1000):
-        event = next(gen_event())
+        event = next(stream)
         print(f"Event {i}: Player {event[0]} did action {event[1]}")
     events = []
     for i in range(10):
-        events.append(next(gen_event()))
+        events.append(next(stream))
     print("Built list of 10 events:", events)
     for tuple_event in consume_event(events):
         print("Got event from list:", tuple_event)
