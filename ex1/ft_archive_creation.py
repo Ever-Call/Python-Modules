@@ -14,7 +14,7 @@ def main() -> None:
     error_address = file
     try:
         print(f"Accessing file '{file}'")
-        f: typing.IO = open(file, "r")
+        f: typing.TextIO = open(file, "r")
         print("---\n")
         text = f.read()
         print(text)
@@ -34,7 +34,7 @@ def main() -> None:
             print("Not saving data.")
             return
         print(f"Saving data to '{address}'")
-        save_file: typing.IO = open(address, "w")
+        save_file: typing.TextIO = open(address, "w")
         save_file.write(transformed_text)
         save_file.close()
         print(f"Data saved in file '{address}'.")

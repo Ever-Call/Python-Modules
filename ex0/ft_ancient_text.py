@@ -12,7 +12,7 @@ if __name__ == "__main__":
         file = sys.argv[1]
         try:
             print(f"Accessing file '{file}'")
-            f: typing.IO = open(file, "r")
+            f: typing.TextIO = open(file, "r")
             print("---\n")
             print(f.read())
             print("---")
@@ -24,6 +24,3 @@ if __name__ == "__main__":
             print(f"Error opening file '{file}':", e)
         except IsADirectoryError as e:
             print(f"Error opening file '{file}':", e)
-
-# importamos typing apenas para usar o typing.IO
-# open() retorna um objeto do arquivo que vai ser aberto e nele contem o fd

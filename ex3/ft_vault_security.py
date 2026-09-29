@@ -12,12 +12,6 @@ def secure_archive(file: str, action: str = "r",
                 return (True, "Content successfully written to file")
         else:
             return (False, f"Invalid action {action}")
-    # except FileNotFoundError as e:
-    #     return (False, str(e))
-    # except PermissionError as e:
-    #     return (False, str(e))
-    # except IsADirectoryError as e:
-    #     return (False, str(e))
     except OSError as e:
         return (False, str(e))
 
@@ -28,11 +22,10 @@ if __name__ == "__main__":
     print(secure_archive("/not/existing/file"))
     print()
     print("Using 'secure_archive' to read from an inaccessible file:")
-    # print(secure_archive("/etc/master.passwd"))
-    print(secure_archive("../ex2/amogus"))
+    print(secure_archive("/etc/master.passwd"))
     print()
     print("Using 'secure_archive' to read from a regular file:")
-    print(secure_archive("../ex1/text.txt"))
+    print(secure_archive("./text.txt"))
     print()
     print("Using 'secure_archive' to write previous content to a new file:")
-    print(secure_archive("./example", "w", "susss"))
+    print(secure_archive("./example", "w", "save"))

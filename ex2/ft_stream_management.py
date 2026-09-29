@@ -3,10 +3,6 @@
 import sys
 import typing
 
-# o flush() é usado um sys.stdout pois o sys.stdin é executado antes que buffer
-# do stdout imprima, então precisamos forçar que buffer seja descarregado no
-# stdout para que apareça o texto
-
 
 def transform_text(text: str) -> None:
     lines = text.splitlines()
@@ -24,7 +20,7 @@ def transform_text(text: str) -> None:
         return
     print(f"Saving data to '{file}'")
     try:
-        save_file: typing.IO = open(file, "w")
+        save_file: typing.TextIO = open(file, "w")
         save_file.write(transformed_text)
         save_file.close()
         print(f"Data saved in file '{file}'.")
@@ -48,7 +44,7 @@ def main() -> None:
     file = sys.argv[1]
     try:
         print(f"Accessing file '{file}'")
-        f: typing.IO = open(file, "r")
+        f: typing.TextIO = open(file, "r")
         print("---\n")
         text = f.read()
         print(text)
