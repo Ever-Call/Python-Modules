@@ -36,7 +36,7 @@ class Bloomelle(HealCapability, Creature):
     def __init__(self) -> None:
         super().__init__("Bloomelle", "Grass/Fairy")
 
-    def heal(self):
+    def heal(self) -> str:
         return f"{self.name} heals itself and others for a large amount"
 
     def attack(self) -> str:

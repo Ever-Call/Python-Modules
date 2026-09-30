@@ -1,3 +1,7 @@
-from .tournament import NormalStrategy, AggressiveStrategy, DefensiveStrategy
+from .battle_strategy import (
+        NormalStrategy, AggressiveStrategy, DefensiveStrategy,
+        BattleStrategy, InvalidStrategyError)
 
-__all__ = ["NormalStrategy", "AggressiveStrategy", "DefensiveStrategy"]
+__all__ = [
+        "NormalStrategy", "AggressiveStrategy", "DefensiveStrategy",
+        "BattleStrategy", "InvalidStrategyError"]

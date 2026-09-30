@@ -15,7 +15,7 @@ class BattleStrategy(ABC):
         pass
 
     @abstractmethod
-    def act(self, creature: Creature):
+    def act(self, creature: Creature) -> None:
         pass
 
 
@@ -23,14 +23,14 @@ class NormalStrategy(BattleStrategy):
     def is_valid(self, creature: Creature) -> bool:
         return isinstance(creature, Creature)
 
-    def act(self, creature: Creature):
+    def act(self, creature: Creature) -> None:
         if not self.is_valid(creature):
             raise InvalidStrategyError(
-                "Battle error, aborting tournament: Invalid Creature"
+                "Battle error, aborting tournament: Invalid Creature "
                 f"'{creature.name}' for this normal strategy"
             )
 
-        creature.attack()
+        print(creature.attack())
 
 
 class AggressiveStrategy(BattleStrategy):
@@ -40,25 +40,25 @@ class AggressiveStrategy(BattleStrategy):
     def act(self, creature: Creature) -> None:
         if not self.is_valid(creature):
             raise InvalidStrategyError(
-                "Battle error, aborting tournament: Invalid Creature"
+                "Battle error, aborting tournament: Invalid Creature "
                 f"'{creature.name}' for this agressive strategy"
             )
         if isinstance(creature, (Shiftling, Morphagon)):
-            creature.transform()
-            creature.attack()
-            creature.revert()
+            print(creature.transform())
+            print(creature.attack())
+            print(creature.revert())
 
 
 class DefensiveStrategy(BattleStrategy):
     def is_valid(self, creature: Creature) -> bool:
         return isinstance(creature, HealCapability)
 
-    def act(self, creature: Creature):
+    def act(self, creature: Creature) -> None:
         if not self.is_valid(creature):
             raise InvalidStrategyError(
-                "Battle error, aborting tournament: Invalid Creature"
+                "Battle error, aborting tournament: Invalid Creature "
                 f"'{creature.name}' for this defensive strategy"
             )
         if isinstance(creature, (Sproutling, Bloomelle)):
-            creature.attack()
-            creature.heal()
+            print(creature.attack())
+            print(creature.heal())
