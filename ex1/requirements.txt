@@ -1,6 +1,4 @@
 matplotlib==3.11.2
 numpy==2.5.3
 pandas==3.0.6
-
-# estas bibliotecas instalam 
-# outras bibliotecas e podem se sobscrever por causa que o pip foi programdo assim
+requests==2.34.2
