@@ -1,0 +1,15 @@
+[project]
+name = "matrix-loading"
+requires-python = ">=3.10"
+dependencies = ["pandas", "numpy", "matplotlib"]
+
+[tool.pyright]
+venv = "matrix_env"
+venvPath = "../"
+
+[tool.poetry]
+package-mode = false
+
+[[tool.mypy.overrides]]
+module = ["pandas.*", "matplotlib.*", "numpy.*"]
+ignore_missing_imports = true
