@@ -25,7 +25,7 @@ class AlienContact(BaseModel):
     is_verified: bool = Field(default=False)
 
     @model_validator(mode='after')
-    def check_business_rules(self) -> AlienContact:
+    def check_business_rules(self) -> 'AlienContact':
         if self.contact_id[:2] != "AC":
             raise ValueError(
                 'Error: Contact ID must start with "AC" (Alien Contact)')
@@ -46,7 +46,7 @@ class AlienContact(BaseModel):
 def print_alien_contact(cls: AlienContact) -> None:
     print(f"ID: {cls.contact_id}")
     print(f"Type: {cls.contact_type.value}")
-    print(f"Location: {cls.location} people")
+    print(f"Location: {cls.location}")
     print(f"Signal: {cls.signal_strength}/10")
     print(f"Duration: {cls.duration_minutes} minutes")
     print(f"Witnesses: {cls.witness_count}")
@@ -57,6 +57,7 @@ def main() -> None:
     print("Alien Contact Log Validation")
     try:
         print("======================================")
+        print("Valid contact report:")
         ac = AlienContact(
             contact_id="AC_2024_001",
             contact_type=ContactType.radio,

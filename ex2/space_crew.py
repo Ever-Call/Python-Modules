@@ -35,7 +35,7 @@ class SpaceMission(BaseModel):
     budget_millions: float = Field(ge=1, le=10000)
 
     @model_validator(mode="after")
-    def check_rules(self) -> SpaceMission:
+    def check_rules(self) -> 'SpaceMission':
         if self.mission_id[:1] != "M":
             raise ValueError('Mission ID must start with "M"')
         if not any([

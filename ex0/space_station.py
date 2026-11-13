@@ -20,7 +20,7 @@ def print_station(cls: SpaceStation) -> None:
     print(f"Name: {cls.name}")
     print(f"Crew: {cls.crew_size} people")
     print(f"Power: {cls.power_level}%")
-    print(f"Oxygen:{cls.oxygen_level}%")
+    print(f"Oxygen: {cls.oxygen_level}%")
     print(f"Status: {'Operational' if cls.is_operational else 'Offline'}")
 
 
