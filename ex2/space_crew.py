@@ -81,7 +81,7 @@ def main() -> None:
             member_id="CM000", name="Sarah Connor", rank=Rank.COMMANDER,
             age=35, specialization="Mission Command", years_experience=19)
         jhon = CrewMember(
-            member_id="CM001", name="john Smith", rank=Rank.LIEUTENANT,
+            member_id="CM001", name="John Smith", rank=Rank.LIEUTENANT,
             age=30, specialization="Navigation", years_experience=11)
         alice = CrewMember(
             member_id="CM002", name="Alice Johnson", rank=Rank.OFFICER,
